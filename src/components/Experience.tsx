@@ -6,8 +6,8 @@ import { experience } from '../data/portfolio'
 /**
  * Sección Experiencia: acordeón horizontal (`AccordionGallery`), un panel
  * por puesto. Plegado muestra el periodo y la empresa en vertical; el panel
- * expandido (al pasar el ratón, enfocar o tocar) muestra puesto y
- * descripción. Arranca abierto el puesto actual. Por debajo de 520px el
+ * expandido (al hacer click, enfocar o tocar) muestra puesto y logros en
+ * viñetas. Arranca abierto el puesto actual. Por debajo de 520px el
  * acordeón pasa a columna y todos los paneles enseñan su contenido completo.
  */
 export default function Experience() {
@@ -37,7 +37,16 @@ export default function Experience() {
             <span className="block font-mono text-2xl font-bold leading-tight">{item.title}</span>
             {/* Rojo de acento: sobre `ink` da ~5:1, así que aquí sí vale para texto. */}
             <span className="mt-1 block text-sm font-semibold text-accent">{item.subtitle}</span>
-            <span className="mt-4 block text-sm leading-relaxed text-paper/85">{item.description}</span>
+            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-paper/85">
+              {item.highlights.map((highlight) => (
+                <li key={highlight} className="flex gap-2">
+                  <span aria-hidden className="text-accent">
+                    –
+                  </span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
           </span>
         </span>
       </>
@@ -54,12 +63,16 @@ export default function Experience() {
           ariaLabel="Experiencia laboral"
           items={items}
           defaultIndex={0}
-          expandRatio={0.6}
+          // Más ancho para el panel abierto: con cuatro puestos y la rueda
+          // lateral, a 0.6 la descripción quedaba en una columna estrecha.
+          expandRatio={0.7}
           height={isLarge ? 480 : 560}
           gap={12}
           radius={16}
           tilt={4}
-          trigger="hover"
+          // Click y no hover: al mover el ratón mientras se lee (p. ej. para
+          // salir de la sección) se abría otro panel y se perdía la lectura.
+          trigger="click"
           showLabels={false}
           grayscale={false}
           accentColor="#F54949"

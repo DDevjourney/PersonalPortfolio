@@ -1,4 +1,4 @@
-import type { Skill, Project, ExpandableItem } from './types'
+import type { Skill, Project, ExpandableItem, ExperienceItem } from './types'
 import aLibraryImg from '../components/img/a-library.webp'
 import agrhoundImg from '../components/img/agrhound.webp'
 import greendropImg from '../components/img/greendrop.webp'
@@ -89,30 +89,50 @@ export const projects: Project[] = [
 /* ------------------------------------------------------------------ */
 /* EXPERIENCIA — placeholder                                           */
 /* ------------------------------------------------------------------ */
-export const experience: ExpandableItem[] = [
+export const experience: ExperienceItem[] = [
+  {
+    id: 'exp-4',
+    title: 'C-System',
+    subtitle: 'Desarrollador Full Stack',
+    period: '2026 - Actualidad',
+    highlights: [
+      'Desarrollo, mantenimiento y soporte técnico de CRM y ERP.',
+      'Implementación de nuevas funcionalidades e integración de APIs.',
+      'Trabajo con bases de datos relacionales en un entorno de equipo.',
+    ],
+  },
   {
     id: 'exp-1',
     title: 'Bittacora',
     subtitle: 'Desarrollador Web',
-    period: '2026 - Actualidad',
-    description:
-      'Desarrollo y mantenimiento de aplicaciones web con React, JavaScript, TypeScript, PHP y Laravel. Implementación de nuevas funcionalidades, integración de APIs y trabajo con bases de datos relacionales en un entorno de equipo.',
+    period: '2026',
+    highlights: [
+      'Desarrollo y mantenimiento de aplicaciones web con React, JavaScript, TypeScript, PHP y Laravel.',
+      'Implementación de nuevas funcionalidades e integración de APIs.',
+      'Trabajo con bases de datos relacionales en un entorno de equipo.',
+    ],
   },
   {
     id: 'exp-2',
     title: 'Decathlon',
     subtitle: 'Vendedor deportivo',
     period: '2023 — 2025',
-    description:
-      'Lideré la iniciativa con una progresión del 47%, coordinando con colaboradores de cada sección, formando al personal y resolviendo incidencias operativas. Desarrollé soluciones digitales a nivel tienda y sección: centralicé herramientas en Google Sites y automaticé la gestión de reservas e inventario mediante Google Sheets.',
+    highlights: [
+      'Lideré la iniciativa con una progresión del 47%, coordinando con colaboradores de cada sección.',
+      'Formé al personal y resolví incidencias operativas.',
+      'Centralicé herramientas en Google Sites y automaticé la gestión de reservas e inventario con Google Sheets.',
+    ],
   },
   {
     id: 'exp-3',
     title: 'Academia de oposiciones',
     subtitle: 'Community Manager',
     period: '2021 - 2022',
-    description:
-      'Gestioné la presencia digital de la marca en tres áreas: comunidad, contenido y equipo. Creé y administré el servidor de Discord oficial, diseñé publicaciones para redes sociales con Gimp, Canva y Meta Business Suite, y desarrollé estrategias de comunicación analizando KPIs para apoyar la toma de decisiones.',
+    highlights: [
+      'Creé y administré el servidor de Discord oficial.',
+      'Diseñé publicaciones para redes sociales con Gimp, Canva y Meta Business Suite.',
+      'Desarrollé estrategias de comunicación analizando KPIs para apoyar la toma de decisiones.',
+    ],
   },
 ]
 

@@ -29,8 +29,8 @@ export interface Project {
 }
 
 /**
- * Datos compartidos por Experiencia (`AccordionGallery`) y Estudios
- * (panel de fichas de `Education`).
+ * Datos de Estudios: titulaciones (panel de fichas de `Education`) y
+ * certificaciones.
  */
 export interface ExpandableItem {
   /** Identificador único */
@@ -43,4 +43,13 @@ export interface ExpandableItem {
   period: string
   /** Descripción revelada al expandir */
   description: string
+}
+
+/**
+ * Puesto de Experiencia (panel de `AccordionGallery`). En lugar de un párrafo
+ * lleva viñetas cortas, que se leen de un vistazo en el panel abierto.
+ */
+export interface ExperienceItem extends Omit<ExpandableItem, 'description'> {
+  /** Logros o tareas, una frase por viñeta (2-3 idealmente) */
+  highlights: string[]
 }
