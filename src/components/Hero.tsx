@@ -25,7 +25,7 @@ export default function Hero() {
       <div className="container-content flex flex-col gap-12 pb-4 pt-28 md:pt-36 lg:pt-16">
         {/* Tamaño ligado al ancho disponible, para que "Desarrollador" llene
             la línea. En lg+, además, topado por el alto de la pantalla. */}
-        <h1 className="font-display text-[calc((100vw-3rem)/6.9)] uppercase leading-[0.86] tracking-[0.05em] text-ink md:text-[calc((100vw-5rem)/6.9)] lg:text-[min(calc((100vw-26rem)/6.9),155px,26vh)]">
+        <h1 className="font-display text-[calc((100vw-3rem)/6.9)] uppercase leading-[0.95] tracking-[0.05em] text-ink md:text-[calc((100vw-5rem)/6.9)] lg:text-[min(calc((100vw-26rem)/6.9),155px,26vh)]">
           <span className="inline-block">
             Desarrollador
             <br />
