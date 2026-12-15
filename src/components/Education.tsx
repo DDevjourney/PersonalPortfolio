@@ -30,8 +30,8 @@ function YearBoard({ year, label, align }: { year: string; label: string; align:
         flipDuration={0.1}
         stagger={0.08}
         flipsPerChar={8}
-        tileColor="#1A1A1A"
-        textColor="#E8E6E1"
+        tileColor="rgb(var(--ink))"
+        textColor="rgb(var(--paper))"
         tileRadius={6}
         gap={6}
         fontSize="clamp(2.25rem, 5vw, 4rem)"
@@ -81,8 +81,8 @@ export default function Education() {
         <SectionHeading index="004" title="Estudios" />
 
         <div role="group" aria-label="Titulación" className="mt-12 flex flex-wrap gap-3 md:mt-16">
-          {/* Seleccionado en rojo con texto en tinta: ~5:1. En color papel
-              daría 2.8:1, por debajo del mínimo para texto. */}
+          {/* Seleccionado en rojo con texto oscuro (`on-accent`): ~5:1. En
+              color papel daría 2.8:1, por debajo del mínimo para texto. */}
           {TRACKS.map((track, i) => (
             <button
               key={track.label}
@@ -90,7 +90,7 @@ export default function Education() {
               aria-pressed={i === selected}
               onClick={() => setSelected(i)}
               className={`rounded-full border px-5 py-2 font-mono text-sm uppercase tracking-wider transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${
-                i === selected ? 'border-accent bg-accent text-ink' : 'border-ink/30 text-ink hover:border-ink'
+                i === selected ? 'border-accent bg-accent text-on-accent' : 'border-ink/30 text-ink hover:border-ink'
               }`}
             >
               {track.label}

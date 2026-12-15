@@ -1,22 +1,27 @@
+// Color definido como variable CSS de tres canales (ver `src/index.css`), para
+// que el modificador de opacidad de Tailwind (`ink/15`) siga funcionando.
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        // Paleta editorial: fondo papel + casi-negro
-        paper: '#E8E6E1',
-        'paper-light': '#EDEBE7',
-        ink: '#1A1A1A',
-        // 4.87:1 sobre `paper`. El valor anterior (#6B6862) daba 4.45:1 y se
-        // quedaba justo por debajo del 4.5:1 que WCAG AA pide para texto
-        // normal, que es el tamaño en el que se usa casi siempre.
-        'ink-soft': '#65625C',
-        'ink-faint': '#B7B3AC',
-        // Rojo de acento para resaltar detalles. Solo 2.8:1 sobre `paper`: no
-        // llega al 4.5:1 de WCAG AA para texto, así que se reserva para
-        // elementos decorativos o texto que ya se lee por otro canal.
-        accent: '#F54949',
+        // Paleta editorial: fondo papel + casi-negro. Los valores de cada tema
+        // (y su contraste) están en `src/index.css`.
+        paper: token('paper'),
+        'paper-light': token('paper-light'),
+        ink: token('ink'),
+        'ink-soft': token('ink-soft'),
+        'ink-faint': token('ink-faint'),
+        accent: token('accent'),
+        // Texto sobre fondo `accent`.
+        'on-accent': token('on-accent'),
+        // Rojo sobre un bloque `ink` (panel de Experiencia).
+        'accent-on-ink': token('accent-on-ink'),
+        // Mensaje de error del formulario.
+        danger: token('danger'),
       },
       fontFamily: {
         // Titulares geométricos / cuerpo

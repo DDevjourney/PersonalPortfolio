@@ -36,8 +36,44 @@
     scroll-margin-top: 5rem;
   }
 
+  /* Tokens de color como tres canales RGB (para `rgb(var(--x) / <alpha>)`).
+     Claro por defecto; el oscuro se activa con data-theme="dark" en <html>
+     (ver `useTheme`). `color-scheme` hace que scrollbars y controles nativos
+     sigan el tema. */
+  :root {
+    color-scheme: light;
+    --paper: 232 230 225; /* #E8E6E1 */
+    --paper-light: 237 235 231; /* #EDEBE7 */
+    --ink: 26 26 26; /* #1A1A1A */
+    /* 4.87:1 sobre `paper`. El valor anterior (#6B6862) daba 4.45:1 y se
+       quedaba justo por debajo del 4.5:1 que WCAG AA pide para texto normal. */
+    --ink-soft: 101 98 92; /* #65625C */
+    --ink-faint: 183 179 172; /* #B7B3AC */
+    /* Solo 2.8:1 sobre `paper`: se reserva para elementos decorativos o texto
+       que ya se lee por otro canal. */
+    --accent: 245 73 73; /* #F54949 */
+    --on-accent: 26 26 26; /* #1A1A1A */
+    --accent-on-ink: 245 73 73; /* #F54949, ~5:1 sobre el bloque oscuro */
+    --danger: 185 28 28; /* #B91C1C */
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: 36 36 36; /* #242424 */
+    --paper-light: 43 43 43; /* #2B2B2B */
+    --ink: 232 230 225; /* #E8E6E1, 12.45:1 sobre `paper` */
+    --ink-soft: 169 165 158; /* #A9A59E, 6.33:1 */
+    --ink-faint: 94 92 87; /* #5E5C57, 2.32:1 (atenuado decorativo, como en claro) */
+    --accent: 255 90 90; /* #FF5A5A, 5.07:1 */
+    --on-accent: 36 36 36; /* #242424, texto sobre `accent` */
+    /* El bloque `ink` es crema en oscuro: el rojo normal daría 2.8:1. */
+    --accent-on-ink: 185 28 28; /* #B91C1C, 5.19:1 sobre #E8E6E1 */
+    --danger: 255 138 138; /* #FF8A8A, 6.84:1 sobre `paper` */
+  }
+
   body {
     @apply bg-paper text-ink font-body antialiased;
+    transition: background-color 300ms, color 300ms;
   }
 
   ::selection {

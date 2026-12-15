@@ -113,7 +113,7 @@ function Field({ id, label, value, onChange, disabled, invalid, fieldRef, type =
       >
         <span
           className={`px-2 font-mono text-xs font-bold uppercase tracking-wider transition-opacity duration-300 group-focus-within:opacity-100 ${
-            invalid ? 'text-paper opacity-100' : 'text-ink opacity-0'
+            invalid ? 'text-paper opacity-100' : 'text-on-accent opacity-0'
           }`}
         >
           {label}
@@ -307,7 +307,7 @@ export default function Contact() {
             id={ESTADO_ID}
             role="status"
             aria-live="polite"
-            className={`mt-8 font-mono text-sm ${status === 'error' ? 'text-red-700' : 'text-ink'}`}
+            className={`mt-8 font-mono text-sm ${status === 'error' ? 'text-danger' : 'text-ink'}`}
           >
             {message}
           </p>

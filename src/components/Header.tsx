@@ -3,6 +3,7 @@ import useActiveSection from '../hooks/useActiveSection'
 import useMediaQuery from '../hooks/useMediaQuery'
 import { setScrollLocked } from '../hooks/useSmoothScroll'
 import { NAV_ITEMS } from '../data/sections'
+import ThemeToggle from './ThemeToggle'
 
 /**
  * Cabecera de móvil y tablet (por debajo de lg): logo y un botón "Menú" que
@@ -52,17 +53,20 @@ export default function Header() {
             <span>Carlos</span>
           </a>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            aria-expanded={menuOpen}
-            aria-controls="menu-movil"
-            onClick={() => setMenuOpen((v) => !v)}
-            // El alto lleva el objetivo táctil a 44px.
-            className="-mr-2 flex h-11 items-center px-2 font-mono text-sm uppercase tracking-wider text-ink underline decoration-accent decoration-2 underline-offset-8"
-          >
-            {menuOpen ? 'Cerrar' : 'Menú'}
-          </button>
+          <div className="flex items-center gap-1">
+            <ThemeToggle variant="icon" />
+            <button
+              ref={toggleRef}
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="menu-movil"
+              onClick={() => setMenuOpen((v) => !v)}
+              // El alto lleva el objetivo táctil a 44px.
+              className="-mr-2 flex h-11 items-center px-2 font-mono text-sm uppercase tracking-wider text-ink underline decoration-accent decoration-2 underline-offset-8"
+            >
+              {menuOpen ? 'Cerrar' : 'Menú'}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -72,7 +76,7 @@ export default function Header() {
           `invisible` al cerrar saca los enlaces del orden de tabulación. */}
       <div
         id="menu-movil"
-        className={`fixed inset-0 z-40 flex flex-col justify-center bg-paper px-6 pb-8 pt-24 transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col justify-center bg-paper px-6 pb-8 pt-24 transition-[opacity,visibility,background-color] duration-300 lg:hidden ${
           menuOpen ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >

@@ -1,4 +1,5 @@
 import OptionWheel from './OptionWheel'
+import ThemeToggle from './ThemeToggle'
 import useActiveSection from '../hooks/useActiveSection'
 import { scrollToSection } from '../hooks/useSmoothScroll'
 import { NAV_ITEMS as ITEMS } from '../data/sections'
@@ -23,8 +24,8 @@ export default function SideNav() {
         items={labels}
         hrefs={hrefs}
         selected={activeIndex}
-        textColor="#B7B3AC"
-        activeColor="#1A1A1A"
+        textColor="rgb(var(--ink-faint))"
+        activeColor="rgb(var(--ink))"
         side="left"
         fontSize={2.25}
         spacing={1.4}
@@ -38,6 +39,11 @@ export default function SideNav() {
         className="absolute inset-0 font-display uppercase"
         onChange={(index) => scrollToSection(ITEMS[index].id)}
       />
+      {/* Pie de la columna: la rueda ocupa todo el alto, así que el botón va
+          encima de ella, en la esquina libre. */}
+      <div className="absolute bottom-8 left-10 z-10">
+        <ThemeToggle variant="labeled" />
+      </div>
     </aside>
   )
 }

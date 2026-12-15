@@ -33,14 +33,15 @@ export default function Experience() {
         <span className="absolute inset-y-0 left-0 flex w-[calc(var(--ag-media-size)/1.22)] flex-col justify-between p-6 opacity-0 transition-opacity duration-300 max-[520px]:relative max-[520px]:w-full max-[520px]:opacity-100 [.ag-panel--active_&]:opacity-100 [.ag-panel--active_&]:delay-200">
           <span className="font-mono text-xs uppercase tracking-wider text-paper/60">{item.period}</span>
           <span className="block">
-            <span aria-hidden className="mb-4 block h-1 w-10 bg-accent" />
+            <span aria-hidden className="mb-4 block h-1 w-10 bg-accent-on-ink" />
             <span className="block font-mono text-2xl font-bold leading-tight">{item.title}</span>
-            {/* Rojo de acento: sobre `ink` da ~5:1, así que aquí sí vale para texto. */}
-            <span className="mt-1 block text-sm font-semibold text-accent">{item.subtitle}</span>
+            {/* Rojo sobre el panel `ink`: en claro da ~5:1 sobre oscuro; en
+                oscuro el panel es crema y se usa un rojo más oscuro (5.19:1). */}
+            <span className="mt-1 block text-sm font-semibold text-accent-on-ink">{item.subtitle}</span>
             <ul className="mt-4 space-y-2 text-sm leading-relaxed text-paper/85">
               {item.highlights.map((highlight) => (
                 <li key={highlight} className="flex gap-2">
-                  <span aria-hidden className="text-accent">
+                  <span aria-hidden className="text-accent-on-ink">
                     –
                   </span>
                   <span>{highlight}</span>
@@ -75,9 +76,12 @@ export default function Experience() {
           trigger="click"
           showLabels={false}
           grayscale={false}
-          accentColor="#F54949"
-          textColor="#E8E6E1"
-          panelColor="#1A1A1A"
+          // Colores del tema (ver `index.css`): el panel es `ink` con texto
+          // `paper`, así que en oscuro se invierte solo (crema sobre oscuro).
+          // `accentColor` solo pinta el anillo de foco, que va sobre la página.
+          accentColor="rgb(var(--accent))"
+          textColor="rgb(var(--paper))"
+          panelColor="rgb(var(--ink))"
         />
       </div>
     </section>

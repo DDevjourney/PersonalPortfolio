@@ -38,7 +38,13 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: color-mix(in srgb, var(--split-flap-tile-color, #111827) 70%, white);
+  /* Mezcla con el color del texto y no con blanco: así la línea se ve tanto
+     en la ficha oscura (tema claro) como en la crema (tema oscuro). */
+  background: color-mix(
+    in srgb,
+    var(--split-flap-tile-color, #111827) 70%,
+    var(--split-flap-text-color, #f8fafc)
+  );
   pointer-events: none;
 }
 
